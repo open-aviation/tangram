@@ -11,7 +11,7 @@
     }
   },
   "sprite": "https://openmaptiles.github.io/dark-matter-gl-style/sprite",
-  "glyphs": "https://tiles.basemaps.cartocdn.com/fonts/{fontstack}/{range}.pbf",
+  "glyphs": "/map_fonts/{fontstack}/{range}.pbf",
   "layers": [
     {
       "id": "background",
@@ -114,6 +114,31 @@
       "paint": { "fill-color": "rgba(36, 62, 81, 1)", "fill-opacity": 1 }
     },
     {
+      "id": "aeroway-runway",
+      "type": "line",
+      "source": "carto",
+      "source-layer": "aeroway",
+      "minzoom": 10,
+      "filter": [
+        "all",
+        ["==", "$type", "LineString"],
+        ["==", "class", "runway"]
+      ],
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "rgba(93, 128, 164, 1)",
+        "line-opacity": 1,
+        "line-width": {
+          "base": 1,
+          "stops": [[10, 1.5], [12, 2], [14, 4], [16, 7], [18, 12], [20, 20]]
+        }
+      }
+    },
+    {
       "id": "aeroway-taxiway",
       "type": "line",
       "source": "carto",
@@ -153,7 +178,20 @@
       "id": "aeroway-label",
       "type": "symbol",
       "source": "carto",
-      "source-layer": "aeroway"
+      "source-layer": "aeroway",
+      "minzoom": 12,
+      "filter": ["all", ["==", "class", "runway"], ["has", "ref"]],
+      "layout": {
+        "symbol-placement": "line",
+        "text-field": { "type": "identity", "property": "ref" },
+        "text-font": ["B612 Regular"],
+        "text-size": 12,
+        "visibility": "visible"
+      },
+      "paint": {
+        "text-color": "rgba(255, 255, 255, 1)",
+        "text-opacity": { "stops": [[12, 0], [13, 1]] }
+      }
     },
     {
       "id": "highway_path",
@@ -304,6 +342,63 @@
       }
     },
     {
+      "id": "place-city-major",
+      "type": "symbol",
+      "metadata": {
+        "maputnik:comment": "major cities (rank <= 3) shown from far zooms"
+      },
+      "source": "carto",
+      "source-layer": "place",
+      "minzoom": 3,
+      "filter": [
+        "all",
+        ["==", "$type", "Point"],
+        ["==", "class", "city"],
+        ["<=", "rank", 3]
+      ],
+      "layout": {
+        "text-field": ["coalesce", ["get", "name:latin"], ["get", "name"]],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": { "stops": [[3, 11], [10, 16]] },
+        "text-letter-spacing": 0.02,
+        "visibility": "visible"
+      },
+      "paint": {
+        "text-color": "rgba(140, 158, 174, 0.72)",
+        "text-halo-color": "#1d3242",
+        "text-halo-width": 1.2
+      }
+    },
+    {
+      "id": "place-city",
+      "type": "symbol",
+      "metadata": {
+        "maputnik:comment": "cities down to Toulouse rank (4-6) at closer zooms (>= 6)"
+      },
+      "source": "carto",
+      "source-layer": "place",
+      "minzoom": 6,
+      "filter": [
+        "all",
+        ["==", "$type", "Point"],
+        ["==", "class", "city"],
+        [">=", "rank", 4],
+        ["<=", "rank", 6]
+      ],
+      "layout": {
+        "text-field": ["coalesce", ["get", "name:latin"], ["get", "name"]],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": { "stops": [[6, 11], [10, 15]] },
+        "text-letter-spacing": 0.02,
+        "visibility": "visible"
+      },
+      "paint": {
+        "text-color": "rgba(140, 158, 174, 0.72)",
+        "text-halo-color": "#1d3242",
+        "text-halo-width": 1.2
+      }
+    },
+    {
       "id": "aerodrome-label",
       "type": "symbol",
       "source": "carto",
@@ -312,7 +407,7 @@
       "filter": ["all"],
       "layout": {
         "text-field": { "type": "identity", "property": "icao" },
-        "text-font": ["Noto Sans Regular"],
+        "text-font": ["B612 Regular"],
         "text-size": 12,
         "visibility": "visible"
       },
@@ -333,7 +428,7 @@
       "filter": ["all", ["==", "class", "taxiway"]],
       "layout": {
         "text-field": { "type": "identity", "property": "ref" },
-        "text-font": ["Noto Sans Regular"],
+        "text-font": ["B612 Regular"],
         "text-size": 12,
         "visibility": "visible"
       },
