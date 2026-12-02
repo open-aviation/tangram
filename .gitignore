@@ -2,9 +2,6 @@
 packages/tangram_*/src/tangram_*/package.json
 dist-frontend/
 node_modules/
-# Generated map glyphs and downloaded source fonts
-packages/tangram_core/public/map_fonts/
-packages/tangram_core/.cache/map-fonts/
 /target/
 /dist/
 packages/tangram_*/src/tangram_*/*.so

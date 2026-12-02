@@ -11,7 +11,6 @@
     }
   },
   "sprite": "https://openmaptiles.github.io/dark-matter-gl-style/sprite",
-  "glyphs": "/map_fonts/{fontstack}/{range}.pbf",
   "layers": [
     {
       "id": "background",
@@ -184,7 +183,7 @@
       "layout": {
         "symbol-placement": "line",
         "text-field": { "type": "identity", "property": "ref" },
-        "text-font": ["B612 Regular"],
+        "text-font": ["B612", "sans-serif"],
         "text-size": 12,
         "visibility": "visible"
       },
@@ -358,7 +357,7 @@
       ],
       "layout": {
         "text-field": ["coalesce", ["get", "name:latin"], ["get", "name"]],
-        "text-font": ["Noto Sans Regular"],
+        "text-font": ["Inter", "sans-serif"],
         "text-size": { "stops": [[3, 11], [10, 16]] },
         "text-letter-spacing": 0.02,
         "visibility": "visible"
@@ -387,7 +386,7 @@
       ],
       "layout": {
         "text-field": ["coalesce", ["get", "name:latin"], ["get", "name"]],
-        "text-font": ["Noto Sans Regular"],
+        "text-font": ["Inter", "sans-serif"],
         "text-size": { "stops": [[6, 11], [10, 15]] },
         "text-letter-spacing": 0.02,
         "visibility": "visible"
@@ -407,7 +406,7 @@
       "filter": ["all"],
       "layout": {
         "text-field": { "type": "identity", "property": "icao" },
-        "text-font": ["B612 Regular"],
+        "text-font": ["B612", "sans-serif"],
         "text-size": 12,
         "visibility": "visible"
       },
@@ -428,7 +427,7 @@
       "filter": ["all", ["==", "class", "taxiway"]],
       "layout": {
         "text-field": { "type": "identity", "property": "ref" },
-        "text-font": ["B612 Regular"],
+        "text-font": ["B612", "sans-serif"],
         "text-size": 12,
         "visibility": "visible"
       },

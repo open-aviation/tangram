@@ -78,7 +78,17 @@ export default defineConfig({
           ],
           dest: ".",
           rename: { stripBase: true }
-        }
+        },
+        ...["b612", "inconsolata", "inter", "roboto-condensed"].map(font => ({
+          src: normalizePath(
+            path.resolve(
+              import.meta.dirname,
+              `node_modules/@fontsource/${font}/LICENSE`
+            )
+          ),
+          dest: "font-licenses",
+          rename: { stripBase: true, name: `${font}.txt` }
+        }))
       ]
     }),
     copyToPythonPackagePlugin({
