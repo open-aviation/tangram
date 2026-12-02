@@ -52,7 +52,7 @@ pub async fn generate_jwt(
     };
 
     let header = Header::new(Algorithm::HS256);
-    let key = EncodingKey::from_secret(jwt_secret.as_bytes());
+    let key = EncodingKey::from_secret(jwt_secret.as_bytes())?;
     encode(&header, &claims, &key)
 }
 
@@ -63,7 +63,7 @@ pub async fn decode_jwt(
     token: &str,
     jwt_secret: String,
 ) -> Result<Claims, jsonwebtoken::errors::Error> {
-    let decoding_key = DecodingKey::from_secret(jwt_secret.as_bytes());
+    let decoding_key = DecodingKey::from_secret(jwt_secret.as_bytes())?;
     let mut validation = Validation::new(Algorithm::HS256);
     validation.validate_exp = true;
 
