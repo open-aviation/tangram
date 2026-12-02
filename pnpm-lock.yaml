@@ -240,8 +240,8 @@ importers:
         specifier: ^4.6.1
         version: 4.6.1
       vue-chartjs:
-        specifier: ^5.3.4
-        version: 5.3.4(chart.js@4.6.1)(vue@3.5.45(typescript@6.0.3))
+        specifier: ^5.3.7
+        version: 5.3.7(chart.js@4.6.1)(vue@3.5.45(typescript@6.0.3))
     devDependencies:
       '@deck.gl/core':
         specifier: ^9.4.0
@@ -2815,8 +2815,8 @@ packages:
   vscode-uri@3.2.0:
     resolution: {integrity: sha512-m2gXo3bn0G1kT9InzMf07fTbqMbGtyckj3bH5ktLO+1Ssv+yiATZ4dhwaQv9UZWxJh6E9IFGnQyjgWVDWVBDrg==}
 
-  vue-chartjs@5.3.4:
-    resolution: {integrity: sha512-x3Fqob8RQvrTdssfi9ecsCzEkFOd8JPmNwSkSQzdfKj/uBsRJs/Y88cZcZIEcPsTVfMGwMo4MOoihoDG2DoE/g==}
+  vue-chartjs@5.3.7:
+    resolution: {integrity: sha512-WzE556j2uKfJVlCDwfQIgTfrC9MDRCC+tlmY+VNA1nNIt0quomxJUBpVd0raT4e/ti9AfZH4u6VtSC76OKLUHg==}
     peerDependencies:
       chart.js: ^4.1.1
       vue: ^3.0.0-0 || ^2.7.0
@@ -6273,7 +6273,7 @@ snapshots:
 
   vscode-uri@3.2.0: {}
 
-  vue-chartjs@5.3.4(chart.js@4.6.1)(vue@3.5.45(typescript@6.0.3)):
+  vue-chartjs@5.3.7(chart.js@4.6.1)(vue@3.5.45(typescript@6.0.3)):
     dependencies:
       chart.js: 4.6.1
       vue: 3.5.45(typescript@6.0.3)

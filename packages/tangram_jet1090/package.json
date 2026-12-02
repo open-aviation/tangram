@@ -10,7 +10,7 @@
   "dependencies": {
     "@open-aviation/tangram-core": "workspace:*",
     "chart.js": "^4.6.1",
-    "vue-chartjs": "^5.3.4"
+    "vue-chartjs": "^5.3.7"
   },
   "devDependencies": {
     "@deck.gl/core": "^9.4.0",
