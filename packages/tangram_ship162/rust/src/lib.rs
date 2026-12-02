@@ -38,7 +38,7 @@ fn init_tracing_stderr(filter_str: String) -> PyResult<()> {
 pub struct ShipsConfig {
     pub redis_url: String,
     pub ship162_channel: String,
-    pub history_control_channel: String,
+    pub history_control_channel: Option<String>,
     pub state_vector_expire: u16,
     pub stream_interval_secs: f64,
     pub history_table_name: String,
@@ -60,7 +60,7 @@ impl ShipsConfig {
     fn new(
         redis_url: String,
         ship162_channel: String,
-        history_control_channel: String,
+        history_control_channel: Option<String>,
         state_vector_expire: u16,
         stream_interval_secs: f64,
         history_table_name: String,
@@ -220,32 +220,35 @@ async fn _run_service(config: ShipsConfig) -> Result<()> {
         None,
     )));
 
-    let history_setup_state_vectors = Arc::clone(&state_vectors);
-    let history_config_clone = config.clone();
-    tokio::spawn(async move {
-        let history_config = HistoryProducerConfig {
-            table_name: history_config_clone.history_table_name.clone(),
-            buffer_size: history_config_clone.history_buffer_size,
-            flush_interval_secs: history_config_clone.history_flush_interval_secs,
-            optimize_interval_secs: history_config_clone.history_optimize_interval_secs,
-            optimize_target_file_size: history_config_clone.history_optimize_target_file_size,
-            vacuum_interval_secs: history_config_clone.history_vacuum_interval_secs,
-            vacuum_retention_period_secs: history_config_clone.history_vacuum_retention_period_secs,
-            checkpoint_interval: history_config_clone.history_checkpoint_interval,
-        };
+    if let Some(history_control_channel) = config.history_control_channel.clone() {
+        let history_setup_state_vectors = Arc::clone(&state_vectors);
+        let history_config_clone = config.clone();
+        tokio::spawn(async move {
+            let history_config = HistoryProducerConfig {
+                table_name: history_config_clone.history_table_name.clone(),
+                buffer_size: history_config_clone.history_buffer_size,
+                flush_interval_secs: history_config_clone.history_flush_interval_secs,
+                optimize_interval_secs: history_config_clone.history_optimize_interval_secs,
+                optimize_target_file_size: history_config_clone.history_optimize_target_file_size,
+                vacuum_interval_secs: history_config_clone.history_vacuum_interval_secs,
+                vacuum_retention_period_secs: history_config_clone
+                    .history_vacuum_retention_period_secs,
+                checkpoint_interval: history_config_clone.history_checkpoint_interval,
+            };
 
-        if let Ok(Some(buffer)) = start_producer_service_components::<ShipHistoryFrame>(
-            history_config_clone.redis_url.clone(),
-            history_config,
-            history_config_clone.history_control_channel.clone(),
-        )
-        .await
-        {
-            let mut state = history_setup_state_vectors.lock().await;
-            state.set_history_buffer(buffer);
-            info!("history service for ship162 connected and buffer is set.");
-        }
-    });
+            if let Ok(Some(buffer)) = start_producer_service_components::<ShipHistoryFrame>(
+                history_config_clone.redis_url.clone(),
+                history_config,
+                history_control_channel,
+            )
+            .await
+            {
+                let mut state = history_setup_state_vectors.lock().await;
+                state.set_history_buffer(buffer);
+                info!("history service for ship162 connected and buffer is set.");
+            }
+        });
+    }
 
     let ship162_subscriber_state = Arc::clone(&state_vectors);
     let search_subscriber_state = Arc::clone(&state_vectors);

@@ -454,9 +454,8 @@ impl ShipStateVectors {
             _ => {}
         }
 
-        let frame = ShipHistoryFrame::from(sentence);
         if let Some(buffer) = &self.history_buffer {
-            buffer.add(frame).await;
+            buffer.add(ShipHistoryFrame::from(sentence)).await;
         }
     }
 }
