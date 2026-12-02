@@ -299,7 +299,7 @@ impl From<&TimedMessage> for Jet1090HistoryFrame {
                     frame.df = 20;
                     if let Some(bds20) = &bds.bds20 {
                         frame.bds = Some("20".to_string());
-                        frame.callsign = Some(bds20.callsign.to_string());
+                        frame.callsign = bds20.callsign.clone();
                     }
                     if let Some(bds40) = &bds.bds40 {
                         frame.bds = Some("40".to_string());
@@ -329,7 +329,7 @@ impl From<&TimedMessage> for Jet1090HistoryFrame {
                     frame.df = 21;
                     if let Some(bds20) = &bds.bds20 {
                         frame.bds = Some("20".to_string());
-                        frame.callsign = Some(bds20.callsign.to_string());
+                        frame.callsign = bds20.callsign.clone();
                     }
                     if let Some(bds40) = &bds.bds40 {
                         frame.bds = Some("40".to_string());
@@ -817,10 +817,10 @@ impl StateVectors {
                     }
                 }
                 CommBAltitudeReply { bds, .. } => {
-                    if let Some(bds20) = &bds.bds20 {
-                        if !bds20.callsign.contains("#") {
-                            sv.callsign = Some(bds20.callsign.to_string());
-                        }
+                    if let Some(callsign) =
+                        bds.bds20.as_ref().and_then(|bds20| bds20.callsign.as_ref())
+                    {
+                        sv.callsign = Some(callsign.clone());
                     }
                     if let Some(bds40) = &bds.bds40 {
                         sv.selected_altitude = bds40.selected_altitude_mcp;
@@ -841,10 +841,10 @@ impl StateVectors {
                     }
                 }
                 CommBIdentityReply { bds, .. } => {
-                    if let Some(bds20) = &bds.bds20 {
-                        if !bds20.callsign.contains("#") {
-                            sv.callsign = Some(bds20.callsign.to_string());
-                        }
+                    if let Some(callsign) =
+                        bds.bds20.as_ref().and_then(|bds20| bds20.callsign.as_ref())
+                    {
+                        sv.callsign = Some(callsign.clone());
                     }
                     if let Some(bds40) = &bds.bds40 {
                         sv.selected_altitude = bds40.selected_altitude_mcp;
