@@ -11,7 +11,6 @@
     }
   },
   "sprite": "https://openmaptiles.github.io/dark-matter-gl-style/sprite",
-  "glyphs": "https://tiles.basemaps.cartocdn.com/fonts/{fontstack}/{range}.pbf",
   "layers": [
     {
       "id": "background",
@@ -79,19 +78,6 @@
       "paint": { "fill-color": "rgba(69, 82, 64, .4)", "fill-opacity": 1 }
     },
     {
-      "id": "building",
-      "type": "fill",
-      "source": "carto",
-      "source-layer": "building",
-      "minzoom": 11,
-      "filter": ["==", "$type", "Polygon"],
-      "paint": {
-        "fill-antialias": true,
-        "fill-color": "rgb(0,0,0,0.2)",
-        "fill-opacity": { "stops": [[12, 0], [14, 1]] }
-      }
-    },
-    {
       "id": "landcover-grass",
       "type": "fill",
       "source": "carto",
@@ -114,46 +100,118 @@
       "paint": { "fill-color": "rgba(36, 62, 81, 1)", "fill-opacity": 1 }
     },
     {
+      "id": "aeroway-taxiway-area",
+      "type": "fill",
+      "source": "carto",
+      "source-layer": "aeroway",
+      "filter": ["all", ["==", "$type", "Polygon"], ["==", "class", "taxiway"]],
+      "paint": { "fill-color": "rgba(53, 77, 104, 1)" }
+    },
+    {
       "id": "aeroway-taxiway",
       "type": "line",
       "source": "carto",
       "source-layer": "aeroway",
       "minzoom": 10,
-      "filter": ["all", ["in", "class", "taxiway"]],
-      "layout": {
-        "line-cap": "round",
-        "line-join": "round",
-        "visibility": "visible"
-      },
+      "filter": ["all", ["==", "$type", "LineString"], ["==", "class", "taxiway"]],
+      "layout": { "line-cap": "round", "line-join": "round" },
       "paint": {
         "line-color": "rgba(53, 77, 104, 1)",
-        "line-opacity": 1,
-        "line-width": { "base": 1, "stops": [[10, 1], [20, 2]] }
+        "line-width": ["interpolate", ["exponential", 2], ["zoom"], 10, 0.75, 14, 3, 20, 192]
       }
     },
     {
-      "id": "aeroway-active-runway-active",
+      "id": "aeroway-runway-area",
       "type": "fill",
       "source": "carto",
       "source-layer": "aeroway",
-      "minzoom": 3,
-      "filter": [
-        "all",
-        ["==", "$type", "Polygon"],
-        ["in", "class", "runway", "taxiway"]
-      ],
-      "layout": { "visibility": "visible" },
+      "filter": ["all", ["==", "$type", "Polygon"], ["==", "class", "runway"]],
+      "paint": { "fill-color": "#30475b" }
+    },
+    {
+      "id": "aeroway-runway",
+      "type": "line",
+      "source": "carto",
+      "source-layer": "aeroway",
+      "minzoom": 10,
+      "filter": ["all", ["==", "$type", "LineString"], ["==", "class", "runway"]],
+      "layout": { "line-cap": "butt", "line-join": "round" },
       "paint": {
-        "fill-color": "rgba(47, 76, 100, .5)",
-        "fill-opacity": 1,
-        "fill-outline-color": "rgba(93, 128, 164, 1)"
+        "line-color": "#30475b",
+        "line-width": ["interpolate", ["exponential", 2], ["zoom"], 10, 1.5, 14, 5, 20, 320]
+      }
+    },
+    {
+      "id": "aeroway-helipad",
+      "type": "fill",
+      "source": "carto",
+      "source-layer": "aeroway",
+      "minzoom": 15,
+      "filter": ["all", ["==", "$type", "Polygon"], ["==", "class", "helipad"]],
+      "paint": { "fill-color": "rgba(53, 77, 104, 1)" }
+    },
+    {
+      "id": "building",
+      "type": "fill",
+      "source": "carto",
+      "source-layer": "building",
+      "minzoom": 11,
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-antialias": true,
+        "fill-color": "rgb(0,0,0,0.2)",
+        "fill-opacity": { "stops": [[12, 0], [14, 1]] }
+      }
+    },
+    {
+      "id": "aeroway-runway-centerline",
+      "type": "line",
+      "source": "carto",
+      "source-layer": "aeroway",
+      "minzoom": 12,
+      "filter": ["all", ["==", "$type", "LineString"], ["==", "class", "runway"]],
+      "paint": {
+        "line-color": "#93adc3",
+        "line-opacity": ["interpolate", ["linear"], ["zoom"], 12, 0, 14, 1],
+        "line-width": ["interpolate", ["exponential", 2], ["zoom"], 12, 1, 16, 1.5, 20, 4],
+        "line-dasharray": [6, 4]
+      }
+    },
+    {
+      "id": "aeroway-taxiway-centerline",
+      "type": "line",
+      "source": "carto",
+      "source-layer": "aeroway",
+      "minzoom": 16.5,
+      "filter": ["all", ["==", "$type", "LineString"], ["==", "class", "taxiway"]],
+      "layout": { "line-cap": "round", "line-join": "round" },
+      "paint": {
+        "line-color": "#d5bb66",
+        "line-opacity": ["interpolate", ["linear"], ["zoom"], 16.5, 0, 17.5, 0.9],
+        "line-width": ["interpolate", ["exponential", 2], ["zoom"], 16.5, 0.7, 20, 2.5]
       }
     },
     {
       "id": "aeroway-label",
       "type": "symbol",
       "source": "carto",
-      "source-layer": "aeroway"
+      "source-layer": "aeroway",
+      "minzoom": 12,
+      "filter": ["all", ["==", "$type", "LineString"], ["==", "class", "runway"], ["has", "ref"]],
+      "layout": {
+        "symbol-placement": "line",
+        "text-field": ["get", "ref"],
+        "text-font": ["B612", "sans-serif"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 12, 12, 18, 16],
+        "text-rotation-alignment": "map",
+        "text-padding": 6
+      },
+      "paint": {
+        "text-color": "#ffffff",
+        "text-halo-color": "#101820",
+        "text-halo-width": 1.1,
+        "text-opacity": ["interpolate", ["linear"], ["zoom"], 12, 0, 13, 1]
+      }
     },
     {
       "id": "highway_path",
@@ -167,9 +225,9 @@
         "visibility": "visible"
       },
       "paint": {
-        "line-color": "rgba(61, 59, 59, 1)",
+        "line-color": ["case", ["all", ["==", ["get", "brunnel"], "bridge"], ["==", ["get", "subclass"], "footway"]], "#586773", "rgba(61, 59, 59, 1)"],
         "line-opacity": { "stops": [[14, 0], [16, 1]] },
-        "line-width": { "base": 1.2, "stops": [[13, 1], [20, 2]] }
+        "line-width": ["interpolate", ["exponential", 1.2], ["zoom"], 13, 1, 20, ["case", ["all", ["==", ["get", "brunnel"], "bridge"], ["==", ["get", "subclass"], "footway"]], 5, 2]]
       }
     },
     {
@@ -304,6 +362,63 @@
       }
     },
     {
+      "id": "place-city-major",
+      "type": "symbol",
+      "metadata": {
+        "maputnik:comment": "major cities (rank <= 3) shown from far zooms"
+      },
+      "source": "carto",
+      "source-layer": "place",
+      "minzoom": 3,
+      "filter": [
+        "all",
+        ["==", "$type", "Point"],
+        ["==", "class", "city"],
+        ["<=", "rank", 3]
+      ],
+      "layout": {
+        "text-field": ["coalesce", ["get", "name:latin"], ["get", "name"]],
+        "text-font": ["Inter", "sans-serif"],
+        "text-size": { "stops": [[3, 11], [10, 16]] },
+        "text-letter-spacing": 0.02,
+        "visibility": "visible"
+      },
+      "paint": {
+        "text-color": "rgba(140, 158, 174, 0.72)",
+        "text-halo-color": "#1d3242",
+        "text-halo-width": 1.2
+      }
+    },
+    {
+      "id": "place-city",
+      "type": "symbol",
+      "metadata": {
+        "maputnik:comment": "cities down to Toulouse rank (4-6) at closer zooms (>= 6)"
+      },
+      "source": "carto",
+      "source-layer": "place",
+      "minzoom": 6,
+      "filter": [
+        "all",
+        ["==", "$type", "Point"],
+        ["==", "class", "city"],
+        [">=", "rank", 4],
+        ["<=", "rank", 6]
+      ],
+      "layout": {
+        "text-field": ["coalesce", ["get", "name:latin"], ["get", "name"]],
+        "text-font": ["Inter", "sans-serif"],
+        "text-size": { "stops": [[6, 11], [10, 15]] },
+        "text-letter-spacing": 0.02,
+        "visibility": "visible"
+      },
+      "paint": {
+        "text-color": "rgba(140, 158, 174, 0.72)",
+        "text-halo-color": "#1d3242",
+        "text-halo-width": 1.2
+      }
+    },
+    {
       "id": "aerodrome-label",
       "type": "symbol",
       "source": "carto",
@@ -312,7 +427,7 @@
       "filter": ["all"],
       "layout": {
         "text-field": { "type": "identity", "property": "icao" },
-        "text-font": ["Noto Sans Regular"],
+        "text-font": ["B612", "sans-serif"],
         "text-size": 12,
         "visibility": "visible"
       },
@@ -329,19 +444,61 @@
       "type": "symbol",
       "source": "carto",
       "source-layer": "aeroway",
-      "minzoom": 6,
-      "filter": ["all", ["==", "class", "taxiway"]],
+      "minzoom": 14,
+      "filter": ["all", ["==", "$type", "LineString"], ["==", "class", "taxiway"], ["has", "ref"]],
       "layout": {
-        "text-field": { "type": "identity", "property": "ref" },
-        "text-font": ["Noto Sans Regular"],
-        "text-size": 12,
-        "visibility": "visible"
+        "symbol-placement": "line-center",
+        "text-field": ["get", "ref"],
+        "text-font": ["B612", "sans-serif"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 14, 11, 18, 13],
+        "text-rotation-alignment": "viewport",
+        "text-padding": 5
       },
       "paint": {
-        "text-color": "rgba(255, 255, 255, 1)",
-        "text-translate-anchor": "map",
-        "text-translate": [0, 0],
-        "text-opacity": { "stops": [[13, 0], [14, 1], [20, 1]] }
+        "text-color": ["interpolate", ["linear"], ["zoom"], 16.5, "#c5ced5", 17.5, "#e5cb78"],
+        "text-halo-color": "#101820",
+        "text-halo-width": 1,
+        "text-opacity": ["interpolate", ["linear"], ["zoom"], 14, 0, 15, 1]
+      }
+    },
+    {
+      "id": "aeroway-helipad-label",
+      "type": "symbol",
+      "source": "carto",
+      "source-layer": "aeroway",
+      "minzoom": 16,
+      "filter": ["all", ["==", "$type", "Polygon"], ["==", "class", "helipad"]],
+      "layout": {
+        "symbol-placement": "point",
+        "text-field": "H",
+        "text-font": ["B612", "sans-serif"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 16, 10, 20, 24]
+      },
+      "paint": {
+        "text-color": "#e3e8ec",
+        "text-halo-color": "#101820",
+        "text-halo-width": 1,
+        "text-opacity": ["interpolate", ["linear"], ["zoom"], 16, 0, 17, 1]
+      }
+    },
+    {
+      "id": "aeroway-gate-label",
+      "type": "symbol",
+      "source": "carto",
+      "source-layer": "aeroway",
+      "minzoom": 16,
+      "filter": ["all", ["==", "$type", "Point"], ["==", "class", "gate"], ["has", "ref"]],
+      "layout": {
+        "text-field": ["get", "ref"],
+        "text-font": ["B612", "sans-serif"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 16, 10, 20, 12],
+        "text-padding": 3
+      },
+      "paint": {
+        "text-color": "#e3e8ec",
+        "text-halo-color": "#101820",
+        "text-halo-width": 1,
+        "text-opacity": ["interpolate", ["linear"], ["zoom"], 16, 0, 17, 1]
       }
     }
   ],

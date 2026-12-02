@@ -102,6 +102,9 @@ importers:
       '@fontsource/inconsolata':
         specifier: ^5.3.0
         version: 5.3.0
+      '@fontsource/inter':
+        specifier: ^5.3.0
+        version: 5.3.0
       '@fontsource/roboto-condensed':
         specifier: ^5.3.0
         version: 5.3.0
@@ -459,6 +462,9 @@ packages:
 
   '@fontsource/inconsolata@5.3.0':
     resolution: {integrity: sha512-12UZvQzR9rcgFv1Wb2vy9NvMqleh4fVZ9W5Ww/S3CamaRLeUfCkfXersbiqcyCkH82etGTTRyHd5cJYDJ2W27w==}
+
+  '@fontsource/inter@5.3.0':
+    resolution: {integrity: sha512-RofMylZmjlJEfELXeNHFWBRcSs75rGU/6bV2S2jfnvv/3rPXPGe0LgUJTklcHZ9lM4OZmAVFhcJPnACfb91A3g==}
 
   '@fontsource/roboto-condensed@5.3.0':
     resolution: {integrity: sha512-Vbh5pesre/M/Jspd10btdKRqLSTe3yn4l6B2tXHGElCeASfA7Pgdpu1mb8wTG8E72J4Xk6FUfqnSe46UN2QAog==}
@@ -3138,6 +3144,8 @@ snapshots:
   '@fontsource/b612@5.3.0': {}
 
   '@fontsource/inconsolata@5.3.0': {}
+
+  '@fontsource/inter@5.3.0': {}
 
   '@fontsource/roboto-condensed@5.3.0': {}
 
