@@ -383,7 +383,11 @@ async def run_planes(backend_state: tangram_core.BackendState) -> None:
         aircraft_db_path=str(aircraft_db_path),
         history_buffer_size=config_planes.history_buffer_size,
         history_flush_interval_secs=config_planes.history_flush_interval_secs,
-        history_control_channel=config_planes.history_control_channel,
+        history_control_channel=(
+            config_planes.history_control_channel
+            if "tangram_history" in backend_state.loaded_plugins
+            else None
+        ),
         history_optimize_interval_secs=config_planes.history_optimize_interval_secs,
         history_optimize_target_file_size=config_planes.history_optimize_target_file_size,
         history_vacuum_interval_secs=config_planes.history_vacuum_interval_secs,

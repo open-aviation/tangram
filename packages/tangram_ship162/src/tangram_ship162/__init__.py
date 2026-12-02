@@ -241,7 +241,11 @@ async def run_ships(backend_state: tangram_core.BackendState) -> None:
     rust_config = _ships.ShipsConfig(
         redis_url=backend_state.config.core.redis_url,
         ship162_channel=config_ships.ship162_channel,
-        history_control_channel=config_ships.history_control_channel,
+        history_control_channel=(
+            config_ships.history_control_channel
+            if "tangram_history" in backend_state.loaded_plugins
+            else None
+        ),
         state_vector_expire=config_ships.state_vector_expire,
         stream_interval_secs=config_ships.stream_interval_secs,
         history_table_name=config_ships.history_table_name,

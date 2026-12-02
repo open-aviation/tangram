@@ -867,9 +867,8 @@ impl StateVectors {
                 _ => {}
             };
 
-            let frame = Jet1090HistoryFrame::from(msg);
             if let Some(buffer) = &self.history_buffer {
-                buffer.add(frame).await;
+                buffer.add(Jet1090HistoryFrame::from(msg)).await;
             }
         }
         Ok(())
