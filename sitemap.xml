@@ -4,55 +4,52 @@
         <loc>https://mode-s.org/tangram/</loc>
       </url>
       <url>
-        <loc>https://mode-s.org/tangram/quickstart/</loc>
+        <loc>https://mode-s.org/tangram/api/core/</loc>
       </url>
       <url>
-        <loc>https://mode-s.org/tangram/configuration/</loc>
+        <loc>https://mode-s.org/tangram/api/datalink/</loc>
       </url>
       <url>
-        <loc>https://mode-s.org/tangram/architecture/overview/</loc>
+        <loc>https://mode-s.org/tangram/api/explore/</loc>
+      </url>
+      <url>
+        <loc>https://mode-s.org/tangram/api/history/</loc>
+      </url>
+      <url>
+        <loc>https://mode-s.org/tangram/api/jet1090/</loc>
+      </url>
+      <url>
+        <loc>https://mode-s.org/tangram/api/navaid/</loc>
+      </url>
+      <url>
+        <loc>https://mode-s.org/tangram/api/ship162/</loc>
+      </url>
+      <url>
+        <loc>https://mode-s.org/tangram/api/system/</loc>
+      </url>
+      <url>
+        <loc>https://mode-s.org/tangram/api/weather/</loc>
       </url>
       <url>
         <loc>https://mode-s.org/tangram/architecture/channel/</loc>
       </url>
       <url>
-        <loc>https://mode-s.org/tangram/plugins/overview/</loc>
+        <loc>https://mode-s.org/tangram/architecture/overview/</loc>
       </url>
       <url>
-        <loc>https://mode-s.org/tangram/plugins/backend/</loc>
+        <loc>https://mode-s.org/tangram/configuration/</loc>
       </url>
       <url>
-        <loc>https://mode-s.org/tangram/plugins/frontend/</loc>
-      </url>
-      <url>
-        <loc>https://mode-s.org/tangram/plugins/frontend-api/</loc>
-      </url>
-      <url>
-        <loc>https://mode-s.org/tangram/plugins/system/</loc>
-      </url>
-      <url>
-        <loc>https://mode-s.org/tangram/plugins/history/</loc>
-      </url>
-      <url>
-        <loc>https://mode-s.org/tangram/plugins/jet1090/</loc>
-      </url>
-      <url>
-        <loc>https://mode-s.org/tangram/plugins/datalink/</loc>
-      </url>
-      <url>
-        <loc>https://mode-s.org/tangram/plugins/ship162/</loc>
-      </url>
-      <url>
-        <loc>https://mode-s.org/tangram/plugins/weather/</loc>
+        <loc>https://mode-s.org/tangram/contribute/</loc>
       </url>
       <url>
         <loc>https://mode-s.org/tangram/plugins/airports/</loc>
       </url>
       <url>
-        <loc>https://mode-s.org/tangram/plugins/navaid/</loc>
+        <loc>https://mode-s.org/tangram/plugins/backend/</loc>
       </url>
       <url>
-        <loc>https://mode-s.org/tangram/plugins/explore/</loc>
+        <loc>https://mode-s.org/tangram/plugins/datalink/</loc>
       </url>
       <url>
         <loc>https://mode-s.org/tangram/plugins/examples/citypair/</loc>
@@ -64,33 +61,36 @@
         <loc>https://mode-s.org/tangram/plugins/examples/windfield/</loc>
       </url>
       <url>
-        <loc>https://mode-s.org/tangram/api/core/</loc>
+        <loc>https://mode-s.org/tangram/plugins/explore/</loc>
       </url>
       <url>
-        <loc>https://mode-s.org/tangram/api/system/</loc>
+        <loc>https://mode-s.org/tangram/plugins/frontend-api/</loc>
       </url>
       <url>
-        <loc>https://mode-s.org/tangram/api/jet1090/</loc>
+        <loc>https://mode-s.org/tangram/plugins/frontend/</loc>
       </url>
       <url>
-        <loc>https://mode-s.org/tangram/api/datalink/</loc>
+        <loc>https://mode-s.org/tangram/plugins/history/</loc>
       </url>
       <url>
-        <loc>https://mode-s.org/tangram/api/ship162/</loc>
+        <loc>https://mode-s.org/tangram/plugins/jet1090/</loc>
       </url>
       <url>
-        <loc>https://mode-s.org/tangram/api/history/</loc>
+        <loc>https://mode-s.org/tangram/plugins/navaid/</loc>
       </url>
       <url>
-        <loc>https://mode-s.org/tangram/api/explore/</loc>
+        <loc>https://mode-s.org/tangram/plugins/overview/</loc>
       </url>
       <url>
-        <loc>https://mode-s.org/tangram/api/navaid/</loc>
+        <loc>https://mode-s.org/tangram/plugins/ship162/</loc>
       </url>
       <url>
-        <loc>https://mode-s.org/tangram/api/weather/</loc>
+        <loc>https://mode-s.org/tangram/plugins/system/</loc>
       </url>
       <url>
-        <loc>https://mode-s.org/tangram/contribute/</loc>
+        <loc>https://mode-s.org/tangram/plugins/weather/</loc>
+      </url>
+      <url>
+        <loc>https://mode-s.org/tangram/quickstart/</loc>
       </url>
 </urlset>
