@@ -100,8 +100,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       '@fontsource/inconsolata':
-        specifier: ^5.3.0
-        version: 5.3.0
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/inter':
         specifier: ^5.3.0
         version: 5.3.0
@@ -460,8 +460,8 @@ packages:
   '@fontsource/b612@5.3.0':
     resolution: {integrity: sha512-2AQPrSFDI9K00w/lPlgfcqve+ZPdRSCttvVUxcmv+UrnwwaKLMym+/uXmM7+dgPCVBIV9omoXUabFoyBFpc1Vg==}
 
-  '@fontsource/inconsolata@5.3.0':
-    resolution: {integrity: sha512-12UZvQzR9rcgFv1Wb2vy9NvMqleh4fVZ9W5Ww/S3CamaRLeUfCkfXersbiqcyCkH82etGTTRyHd5cJYDJ2W27w==}
+  '@fontsource/inconsolata@5.3.1':
+    resolution: {integrity: sha512-ofXjWY8M8gH/Q4FqekVEECfo3I+ArSNoav/shIynW0G/1UoyxY7qCdC8uCfQeYNoHZrclHLm8vOkwRG6ThDIMg==}
 
   '@fontsource/inter@5.3.0':
     resolution: {integrity: sha512-RofMylZmjlJEfELXeNHFWBRcSs75rGU/6bV2S2jfnvv/3rPXPGe0LgUJTklcHZ9lM4OZmAVFhcJPnACfb91A3g==}
@@ -3159,7 +3159,7 @@ snapshots:
 
   '@fontsource/b612@5.3.0': {}
 
-  '@fontsource/inconsolata@5.3.0': {}
+  '@fontsource/inconsolata@5.3.1': {}
 
   '@fontsource/inter@5.3.0': {}
 
