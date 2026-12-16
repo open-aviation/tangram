@@ -53,7 +53,7 @@
     "@deck.gl/maplibre": "^9.4.2",
     "@deck.gl/mesh-layers": "^9.4.2",
     "@deck.gl/widgets": "^9.4.2",
-    "@fontsource/b612": "^5.3.0",
+    "@fontsource/b612": "^5.3.1",
     "@fontsource/inconsolata": "^5.3.1",
     "@fontsource/inter": "^5.3.0",
     "@fontsource/roboto-condensed": "^5.3.0",
