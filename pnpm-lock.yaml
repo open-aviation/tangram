@@ -61,8 +61,8 @@ importers:
         version: link:../tangram_core
     devDependencies:
       rs1090-wasm:
-        specifier: ^0.7.0
-        version: 0.7.0
+        specifier: ^0.8.1
+        version: 0.8.1
       vue:
         specifier: ^3.5.45
         version: 3.5.45(typescript@6.0.3)
@@ -168,8 +168,8 @@ importers:
         specifier: ^3.3.3
         version: 3.3.3
       rs1090-wasm:
-        specifier: ^0.7.0
-        version: 0.7.0
+        specifier: ^0.8.1
+        version: 0.8.1
       vue:
         specifier: ^3.5.45
         version: 3.5.45(typescript@6.0.3)
@@ -256,8 +256,8 @@ importers:
         specifier: ^9.4.2
         version: 9.4.2(@deck.gl/core@9.4.2(@luma.gl/webgpu@9.4.2(@luma.gl/core@9.4.2)(@luma.gl/shadertools@9.4.2(@luma.gl/core@9.4.2))))(@loaders.gl/core@4.5.5)(@luma.gl/core@9.4.2)(@luma.gl/engine@9.4.2(@luma.gl/core@9.4.2)(@luma.gl/shadertools@9.4.2(@luma.gl/core@9.4.2)))
       rs1090-wasm:
-        specifier: ^0.7.0
-        version: 0.7.0
+        specifier: ^0.8.1
+        version: 0.8.1
       vue:
         specifier: ^3.5.45
         version: 3.5.45(typescript@6.0.3)
@@ -2595,8 +2595,8 @@ packages:
     engines: {node: '>=10.0.0'}
     hasBin: true
 
-  rs1090-wasm@0.7.0:
-    resolution: {integrity: sha512-nMXAT/TpUk8Ifmo+9nhcEqmk6FKxGiiSKAuBUsvGHSJkeMBH7F3/TkYQ7RhR4En2amSiT4I30EOb3U9S/V59WA==}
+  rs1090-wasm@0.8.1:
+    resolution: {integrity: sha512-7FnNn0z6jZNupJ2cotISZrg8j0YmtozHtU7HcjFPIJKqpH5vnmr8yNkce4HMRlm53CqhlmYBRihPmqybL4QBIg==}
 
   run-parallel@1.2.0:
     resolution: {integrity: sha512-5l4VyZR86LZ/lDxZTR6jqL8AFE2S0IFLMP26AbjsLVADxHdhB/c0GUsH+y39UfCi3dzz8OlQuPmnaJOMoDHQBA==}
@@ -6241,7 +6241,7 @@ snapshots:
     optionalDependencies:
       fsevents: 2.3.3
 
-  rs1090-wasm@0.7.0: {}
+  rs1090-wasm@0.8.1: {}
 
   run-parallel@1.2.0:
     dependencies:
