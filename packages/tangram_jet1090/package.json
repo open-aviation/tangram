@@ -16,7 +16,7 @@
     "@deck.gl/core": "^9.4.2",
     "@deck.gl/extensions": "^9.4.2",
     "@deck.gl/layers": "^9.4.2",
-    "rs1090-wasm": "^0.7.0",
+    "rs1090-wasm": "^0.9.0",
     "vue": "^3.5.45"
   }
 }
