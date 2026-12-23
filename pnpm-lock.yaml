@@ -106,8 +106,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       '@fontsource/roboto-condensed':
-        specifier: ^5.3.0
-        version: 5.3.0
+        specifier: ^5.3.1
+        version: 5.3.1
       '@protomaps/basemaps':
         specifier: ^5.7.2
         version: 5.7.2
@@ -466,8 +466,8 @@ packages:
   '@fontsource/inter@5.3.0':
     resolution: {integrity: sha512-RofMylZmjlJEfELXeNHFWBRcSs75rGU/6bV2S2jfnvv/3rPXPGe0LgUJTklcHZ9lM4OZmAVFhcJPnACfb91A3g==}
 
-  '@fontsource/roboto-condensed@5.3.0':
-    resolution: {integrity: sha512-Vbh5pesre/M/Jspd10btdKRqLSTe3yn4l6B2tXHGElCeASfA7Pgdpu1mb8wTG8E72J4Xk6FUfqnSe46UN2QAog==}
+  '@fontsource/roboto-condensed@5.3.1':
+    resolution: {integrity: sha512-uWz54LSphXgRPyJ4o/bDA7QVnBdj3YH9K9urRfq8FZBVFncwjQ2FZPJINlRp9BQyjsWv+PGvasxR2a8gKjcrOA==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -3163,7 +3163,7 @@ snapshots:
 
   '@fontsource/inter@5.3.0': {}
 
-  '@fontsource/roboto-condensed@5.3.0': {}
+  '@fontsource/roboto-condensed@5.3.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
