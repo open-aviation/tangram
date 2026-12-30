@@ -21,7 +21,7 @@ build = [
 ]
 test = ["pytest>=9.2.0", "anyio>=4.16.0"]
 lint = ["ruff>=0.17.7"]
-typing = ["mypy>=2.4.1"]
+typing = ["mypy>=2.5.0"]
 docs = [
     "zensical>=0.0.67",
     "mkdocstrings-python>=2.0.9",
